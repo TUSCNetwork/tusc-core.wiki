@@ -1,5 +1,6 @@
-# Windows - Visual Studio 2013
+# Windows - Visual Studio 2017
 ## Prerequisites
+* MS Visual Studio 2017
 * Microsoft Visual C++ 2013 Update 1 (the free Express edition will work)
 * If you have multiple MSVS installation use MSVS Developer console from target version.
 * This build is for 64bit binaries.
@@ -14,6 +15,18 @@ git clone https://github.com/TUSCNetwork/tusc-core.git
 cd tusc-core
 git submodule update --init --recursive
 ```
+* Ensure ml64.exe is in your path
+  
+  Mine is located here but yours may vary `C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin\amd64`
+
+* Download Perl
+
+  Download and install the most current version of Padre. It will install Perl and add it to your path.
+
+  http://padre.perlide.org/download.html
+
+  Restart your machine.
+
 * Download CMake
 
   Download the latest Win32 Zip build CMake from 
@@ -35,6 +48,7 @@ git submodule update --init --recursive
   * download boost source from http://www.boost.org/users/download/
   * unzip it to the base directory D:\projects\tusc.
   * This will create a directory like D:\projects\tusc\boost_1_57_0.
+
 * OpenSSL
 
   TUSC Core depends on OpenSSL version 1.0.1 or 1.0.2, and you must 
@@ -42,6 +56,7 @@ git submodule update --init --recursive
 
   * download OpenSSL source from http://www.openssl.org/source/
   * Untar it to the base directory D:\projects\tusc
+
 * this will create a directory like D:\projects\tusc\openssl-1.0.1g.
 * At the end of this, your base directory should look like this (directory names will be slightly different for the 64bit versions):
 
@@ -57,7 +72,7 @@ D:\projects\tusc
 * Set up environment for building:
 ```
 D:
-cd D:\bitshares
+cd D:\projects\tusc
 notepad setenv_x64.bat
 ```
 
@@ -65,7 +80,7 @@ Put this into the notepad window, then save and quit.
 
 ```
 @echo off
-set GRA_ROOT=d:\bitshares
+set GRA_ROOT=d:\projects\tusc
 set OPENSSL_ROOT=%GRA_ROOT%\openssl-1.0.1g
 set OPENSSL_ROOT_DIR=%OPENSSL_ROOT%
 set OPENSSL_INCLUDE_DIR=%OPENSSL_ROOT%\include
@@ -73,8 +88,8 @@ set BOOST_ROOT=%GRA_ROOT%\boost_1_57_0
 
 set PATH=%GRA_ROOT%\CMake\bin;%BOOST_ROOT%\lib;%PATH%
 
-echo Setting up VS2013 environment...
-call "%VS120COMNTOOLS%\..\..\VC\vcvarsall.bat" x86_amd64
+echo Setting up VS2017 environment...
+call "%VS140COMNTOOLS%\..\..\VC\vcvarsall.bat" x86_amd64
 ```
 
 Then run
@@ -85,9 +100,9 @@ Then run
 
 ```
 D:
-cd D:\bitshares\openssl-1.0.1g
-perl Configure VC-WIN64A --prefix=D:\bitshares\OpenSSL
-ms\do_win64a
+cd D:\projects\tusc\openssl-1.0.1g
+perl Configure VC-WIN64A --prefix=D:\projects\tusc\OpenSSL
+ms\do_win64a.bat
 nmake -f ms\ntdll.mak
 nmake -f ms\ntdll.mak install
 ```
@@ -98,7 +113,7 @@ This will create the directory D:\projects\tusc\OpenSSL with the libraries, DLLs
 
 ```
 D:
-cd D:\bitshares\boost_1_57_0
+cd D:\projects\tusc\boost_1_57_0
 bootstrap
 .\b2.exe address-model=64
 ```
@@ -108,7 +123,7 @@ bootstrap
 
 ```
 D:
-cd D:\bitshares\bitshares-core
+cd D:\projects\tusc\tusc-core
 notepad run_cmake_x64.bat
 ```
 
@@ -116,7 +131,7 @@ Put this into the notepad window, then save and quit.
 
 ```
 setlocal
-call "d:\bitshares\setenv_x64.bat"
+call "d:\projects\tusc\setenv_x64.bat"
 cd %GRA_ROOT%
 cmake-gui -G "Visual Studio 12"
 ```
