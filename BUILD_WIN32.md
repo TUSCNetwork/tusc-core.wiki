@@ -40,6 +40,7 @@ git submodule update --init --recursive
   the base directory's CMake subdirectory, so those scripts would need 
   tweaking.
 
+  Ensure the new CMake's bin directory is in your path: `D:\Projects\TUSC\CMake\bin`
 * Boost
 
   TUSC Core depends on the Boost libraries version 1.57 ~ 1.65. You can 
