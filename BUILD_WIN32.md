@@ -83,10 +83,10 @@ Put this into the notepad window, then save and quit.
 ```
 @echo off
 set GRA_ROOT=d:\projects\tusc
-set OPENSSL_ROOT=%GRA_ROOT%\openssl-1.0.1g
+set OPENSSL_ROOT=%GRA_ROOT%\openssl-1.0.2p
 set OPENSSL_ROOT_DIR=%OPENSSL_ROOT%
 set OPENSSL_INCLUDE_DIR=%OPENSSL_ROOT%\include
-set BOOST_ROOT=%GRA_ROOT%\boost_1_57_0
+set BOOST_ROOT=%GRA_ROOT%\boost_1_65_0
 
 set PATH=%GRA_ROOT%\CMake\bin;%BOOST_ROOT%\lib;%PATH%
 
@@ -102,7 +102,7 @@ Then run
 
 ```
 D:
-cd D:\projects\tusc\openssl-1.0.1g
+cd D:\projects\tusc\openssl-1.0.2p
 perl Configure VC-WIN64A --prefix=D:\projects\tusc\OpenSSL
 ms\do_win64a.bat
 nmake -f ms\ntdll.mak
@@ -115,7 +115,7 @@ This will create the directory D:\projects\tusc\OpenSSL with the libraries, DLLs
 
 ```
 D:
-cd D:\projects\tusc\boost_1_57_0
+cd D:\projects\tusc\boost_1_65_0
 bootstrap
 .\b2.exe address-model=64
 ```
