@@ -66,7 +66,7 @@ git submodule update --init --recursive
 D:\projects\tusc
 +- projects\tusc\tusc-core
 +- boost_1_65_0
-+- cmake-3.13.1-win64-x64
++- CMake
 +- openssl-1.0.2p
 ```
 
