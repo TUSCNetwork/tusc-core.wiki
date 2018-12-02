@@ -30,10 +30,10 @@ git submodule update --init --recursive
 * Download CMake
 
   Download the latest Win32 Zip build CMake from 
-  http://cmake.org/cmake/resources/software.html (version 2.8.12.2 as of 
+  http://cmake.org/cmake/resources/software.html (version 3.13.1 as of 
   this writing). Unzip it to your base directory, which will create a 
-  directory that looks something like D:\projects\tusc\cmake-2.8.12.2- 
-  win32-x86. Rename this directory to D:\projects\tusc\CMake.
+  directory that looks something like D:\projects\tusc\cmake-3.13.1-win64-x64. Rename this directory to 
+  D:\projects\tusc\CMake.
 
   If you already have CMake installed elsewhere on your system you can 
   use it, but TUSC Core has a few batch files that expect it to be in 
@@ -46,8 +46,9 @@ git submodule update --init --recursive
   build them from source.
 
   * download boost source from http://www.boost.org/users/download/
+    * For the sake of guaranteed compilation, please use boost_1_65_0
   * unzip it to the base directory D:\projects\tusc.
-  * This will create a directory like D:\projects\tusc\boost_1_57_0.
+  * This will create a directory like D:\projects\tusc\boost_1_65_0.
 
 * OpenSSL
 
@@ -55,17 +56,18 @@ git submodule update --init --recursive
   build this from source.
 
   * download OpenSSL source from http://www.openssl.org/source/
+    * For the sake of guaranteed compilation, please use openssl-1.0.2p
   * Untar it to the base directory D:\projects\tusc
 
-* this will create a directory like D:\projects\tusc\openssl-1.0.1g.
+* this will create a directory like D:\projects\tusc\openssl-1.0.2p.
 * At the end of this, your base directory should look like this (directory names will be slightly different for the 64bit versions):
 
 ```
 D:\projects\tusc
 +- projects\tusc\tusc-core
-+- boost_1_57_0
-+- CMake
-+- openssl-1.0.1g
++- boost_1_65_0
++- cmake-3.13.1-win64-x64
++- openssl-1.0.2p
 ```
 
 ## Build the library dependencies
