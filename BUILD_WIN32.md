@@ -1,7 +1,4 @@
 # Windows - Visual Studio 2013
-
-***
-
 ## Prerequisites
 * Microsoft Visual C++ 2013 Update 1 (the free Express edition will work)
 * If you have multiple MSVS installation use MSVS Developer console from target version.
