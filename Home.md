@@ -5,3 +5,4 @@ TUSC requires a Boost version in the range [1.57, 1.65.1]. Versions earlier than
 
 cmake -DBOOST_ROOT=~/boost160 .
 
+* [Windows](https://github.com/TUSCNetwork/tusc-core/wiki/BUILD_WIN32)
