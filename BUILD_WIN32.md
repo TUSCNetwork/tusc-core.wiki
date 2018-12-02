@@ -7,11 +7,13 @@
 * Create a base directory for all projects. I'm putting everything in D:\projects\tusc, you can use whatever you like. In several of the batch files and makefiles, this directory will be referred to as GRA_ROOT:
 `mkdir D:\projects\tusc`
 * Clone the TUSC Core repository
-`D:`
-`cd D:\projects\tusc`
-`git clone https://github.com/TUSCNetwork/tusc-core.git`
-`cd tusc-core`
-`git submodule update --init --recursive`
+```
+D:
+cd D:\projects\tusc
+git clone https://github.com/TUSCNetwork/tusc-core.git
+cd tusc-core
+git submodule update --init --recursive
+```
 * Download CMake
 
   Download the latest Win32 Zip build CMake from 
@@ -43,60 +45,86 @@
 * this will create a directory like D:\projects\tusc\openssl-1.0.1g.
 * At the end of this, your base directory should look like this (directory names will be slightly different for the 64bit versions):
 
-`D:\projects\tusc`
-`+- projects\tusc\tusc-core`
-`+- boost_1_57_0`
-`+- CMake`
-`+- openssl-1.0.1g`
+```
+D:\projects\tusc
++- projects\tusc\tusc-core
++- boost_1_57_0
++- CMake
++- openssl-1.0.1g
+```
+
 ## Build the library dependencies
 * Set up environment for building:
-`D:`
-`cd D:\projects\tusc`
-`notepad setenv_x64.bat`
+```
+D:
+cd D:\bitshares
+notepad setenv_x64.bat
+```
+
 Put this into the notepad window, then save and quit.
 
-`@echo off`
-`set GRA_ROOT=d:\projects\tusc`
-`set OPENSSL_ROOT=%GRA_ROOT%\openssl-1.0.1g`
-`set OPENSSL_ROOT_DIR=%OPENSSL_ROOT%`
-`set OPENSSL_INCLUDE_DIR=%OPENSSL_ROOT%\include`
-`set BOOST_ROOT=%GRA_ROOT%\boost_1_57_0`
+```
+@echo off
+set GRA_ROOT=d:\bitshares
+set OPENSSL_ROOT=%GRA_ROOT%\openssl-1.0.1g
+set OPENSSL_ROOT_DIR=%OPENSSL_ROOT%
+set OPENSSL_INCLUDE_DIR=%OPENSSL_ROOT%\include
+set BOOST_ROOT=%GRA_ROOT%\boost_1_57_0
 
-`set PATH=%GRA_ROOT%\CMake\bin;%BOOST_ROOT%\lib;%PATH%`
+set PATH=%GRA_ROOT%\CMake\bin;%BOOST_ROOT%\lib;%PATH%
 
-`echo Setting up VS2013 environment...`
-`call "%VS120COMNTOOLS%\..\..\VC\vcvarsall.bat" x86_amd64`
+echo Setting up VS2013 environment...
+call "%VS120COMNTOOLS%\..\..\VC\vcvarsall.bat" x86_amd64
+```
+
 Then run
 
 `setenv_x64.bat`
+
 * Build OpenSSL DLLs
-`D:`
-`cd D:\projects\tusc\openssl-1.0.1g`
-`perl Configure VC-WIN64A --prefix=D:\projects\tusc\OpenSSL`
-`ms\do_win64a`
-`nmake -f ms\ntdll.mak`
-`nmake -f ms\ntdll.mak install`
+
+```
+D:
+cd D:\bitshares\openssl-1.0.1g
+perl Configure VC-WIN64A --prefix=D:\bitshares\OpenSSL
+ms\do_win64a
+nmake -f ms\ntdll.mak
+nmake -f ms\ntdll.mak install
+```
+
 This will create the directory D:\projects\tusc\OpenSSL with the libraries, DLLs, and header files.
 
 * Build Boost
-`D:`
-`cd D:\projects\tusc\boost_1_57_0`
-`bootstrap`
-`.\b2.exe address-model=64`
+
+```
+D:
+cd D:\bitshares\boost_1_57_0
+bootstrap
+.\b2.exe address-model=64
+```
+
 ## Build project files for TUSC Core
 * Run CMake:
-`D:`
-`cd D:\projects\tusc\tusc-core`
-`notepad run_cmake_x64.bat`
+
+```
+D:
+cd D:\bitshares\bitshares-core
+notepad run_cmake_x64.bat
+```
+
 Put this into the notepad window, then save and quit.
 
-`setlocal`
-`call "d:\projects\tusc\setenv_x64.bat"`
-`cd %GRA_ROOT%`
-`cmake-gui -G "Visual Studio 12"`
+```
+setlocal
+call "d:\bitshares\setenv_x64.bat"
+cd %GRA_ROOT%
+cmake-gui -G "Visual Studio 12"
+```
+
 Then run
 
 `run_cmake_x64.bat`
+
 This pops up the cmake gui, but if you've used CMake before it will probably be showing the wrong data, so fix that:
 
 * Where is the source code: D:\projects\tusc\tusc-core
