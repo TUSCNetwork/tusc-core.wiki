@@ -52,18 +52,18 @@ Wallet software and other API connections on the TUSC network need to connect to
 * Run this command, replacing the "api.tusc.network" with your domain:
     * `sudo chown www-data /etc/letsencrypt/live/api.tusc.network`
 * Assuming it was successful, you can ensure renewal will work with this:
-    * `sudo certbot renew --dry-run 
+    * `sudo certbot renew --dry-run` 
 * Copy the below configuration information into your nginx config file at /etc/nginx/sites-available/default. Ensure you replace all the "api.tusc.network" with your domain.
 
-server {
-	listen       443 default_server;
-	listen       [::]:443 default_server;
-	server_name  api.tusc.network;
-	root         /var/www/html;
-	index        index.html;
-
-	# Load configuration files for the default server block.
-	include /etc/nginx/default.d/*.conf;
+     <pre>server {
+	    listen       443 default_server;
+	    listen       [::]:443 default_server;
+	    server_name  api.tusc.network;
+	    root         /var/www/html;
+	    index        index.html;
+	    
+    # Load configuration files for the default server block.
+	    include /etc/nginx/default.d/*.conf;
 
 	access_log                      /var/log/nginx/access.log;
 	error_log                       /var/log/nginx/error.log;
@@ -79,25 +79,28 @@ server {
 
 	location / {
 		proxy_pass http://127.0.0.1:8095/;
-proxy_http_version 1.1;
-proxy_set_header Upgrade $http_upgrade;
-proxy_set_header Connection "Upgrade";
-proxy_set_header Host $host;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "Upgrade";
+    proxy_set_header Host $host;
 	}
-}
+    }
 
-server {
+    server {
 	listen                          80;
 	listen                          [::]:80;
 	server_name                     api.tusc.network;
 	return                          301 https://$server_name/;
-}
+    }</pre>
 
 **Test:**
+
 You should be able to test it with the following curl command, again, replacing the "api.tusc.network" with your domain:
-'curl -X GET \
+
+`curl -X GET \
   https://api.tusc.network \
-  -d '{"jsonrpc": "2.0", "method": "call", "params": [0, "get_accounts", [["1.2.0"]]], "id": 1}''
+  -d '{"jsonrpc": "2.0", "method": "call", "params": [0, "get_accounts", [["1.2.0"]]], "id": 1}'`
+
 
 
 Provide TUSC developers the domain of your new API node so we can test and add it to the list of API nodes available. Telegram: t.me/TUSCNetwork. Discord: https://discord.gg/qWEhARtb
