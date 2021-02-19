@@ -34,7 +34,7 @@ Wallet software and other API connections on the TUSC network need to connect to
 
     * Now that the files are copied, on the new machine, run the following commands in the directory where witness_node is located:
         * `screen -S node`
-        * `sudo chmod 777 -R ~/tusc/`
+        * `sudo chmod 777 -R ~/'TUSC 1.0.0'/`
         * `./witness_node`
     * At this point, the node should be running. You should see "Chain ID is 5a64159ecf7214e8d072712ed9341cda01d9a8d9f8d6ac554decb41542497168" which is the mainnet chain Id. It will take a while for the node to fully sync with Mainnet, just watch the log, you can see what block it's currently on in the "Got block: #..." lines. You can see the current block that it has to sync to here:
         * https://tusc.network/wallet/explorer/blocks
