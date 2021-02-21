@@ -45,7 +45,7 @@ Wallet software and other API connections on the TUSC network need to connect to
 * Run these commands on the new machine, they will install the SSL tool as well as Nginx:
     * `sudo apt-get install certbot`
     * `sudo apt-get update`
-    * `sudo apt-get install python-certbot-nginx`
+    * `sudo apt-get install python3-certbot-nginx`
 * Run this command, replacing the "api.tusc.network" with your domain:
     * `sudo certbot --nginx -d api.tusc.network -d www.api.tusc.network`
 * Follow the prompts (this will fail unless your dns changes have propagated and any firewall rules will allow a connection, see details in any errors you receive. http (port 80) and https (port 443) need to be open to the world)
