@@ -53,7 +53,7 @@ Wallet software and other API connections on the TUSC network need to connect to
     * `sudo chown www-data /etc/letsencrypt/live/api.tusc.network`
 * Assuming it was successful, you can ensure renewal will work with this:
     * `sudo certbot renew --dry-run` 
-* Copy the below configuration information into your nginx config file at /etc/nginx/sites-available/default. Ensure you replace all the "api.tusc.network" with your domain.
+* Copy the below configuration information into your nginx config file at /etc/nginx/sites-available/default. Ensure you replace all the "api.tusc.network" with your domain. Leave everything that is there and add this to the end of the file. 
 
      <pre>server {
 	    listen       443 default_server;
@@ -97,9 +97,7 @@ Wallet software and other API connections on the TUSC network need to connect to
 
 You should be able to test it with the following curl command, again, replacing the "api.tusc.network" with your domain:
 
-`curl -X GET \
-  https://api.tusc.network \
-  -d '{"jsonrpc": "2.0", "method": "call", "params": [0, "get_accounts", [["1.2.0"]]], "id": 1}'`
+`curl --data '{"jsonrpc": "2.0", "method": "get_accounts", "params": [["1.2.0"]], "id": 1}' http://tuscapi.gambitweb.com:8095`
 
 
 
